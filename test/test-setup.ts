@@ -1,10 +1,8 @@
 import "@testing-library/jest-dom";
 import { fakeBrowser } from "@webext-core/fake-browser";
-import { afterEach, beforeEach } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
-// Setup fake browser API
-(globalThis as typeof globalThis & { chrome: typeof fakeBrowser }).chrome =
-  fakeBrowser;
+vi.stubGlobal("chrome", fakeBrowser);
 
 // Auto-cleanup after each test
 afterEach(() => {
